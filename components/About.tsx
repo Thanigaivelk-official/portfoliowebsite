@@ -1,8 +1,8 @@
 "use client";
 
-import React from "react";
+import React, { useRef, useState } from "react";
 import Image from "next/image";
-import { motion } from "framer-motion";
+import { motion, useMotionValue, useSpring, useTransform } from "framer-motion";
 import {
   GraduationCap,
   Layers,
@@ -20,6 +20,36 @@ import { AnimatedCounter } from "./ui/AnimatedCounter";
 import { SkillBadge } from "./ui/SkillBadge";
 
 export function About() {
+  const portraitRef = useRef<HTMLDivElement>(null);
+  const [isHovered, setIsHovered] = useState(false);
+
+  const mouseX = useMotionValue(0);
+  const mouseY = useMotionValue(0);
+
+  const rotateX = useSpring(useTransform(mouseY, [-0.5, 0.5], [8, -8]), {
+    damping: 22,
+    stiffness: 180,
+  });
+  const rotateY = useSpring(useTransform(mouseX, [-0.5, 0.5], [-8, 8]), {
+    damping: 22,
+    stiffness: 180,
+  });
+
+  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
+    if (!portraitRef.current) return;
+    const rect = portraitRef.current.getBoundingClientRect();
+    const x = (e.clientX - rect.left) / rect.width - 0.5;
+    const y = (e.clientY - rect.top) / rect.height - 0.5;
+    mouseX.set(x);
+    mouseY.set(y);
+  };
+
+  const handleMouseLeave = () => {
+    setIsHovered(false);
+    mouseX.set(0);
+    mouseY.set(0);
+  };
+
   return (
     <section id="about" className="relative py-24 md:py-32 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -107,17 +137,30 @@ export function About() {
             transition={{ duration: 0.6 }}
             className="lg:col-span-5 flex flex-col gap-5"
           >
-            {/* Profile Portrait */}
-            <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-none aspect-[4/4.3] rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/[0.09] overflow-hidden shadow-glass-sm">
+            {/* Profile Portrait with 3D Tilt */}
+            <motion.div
+              ref={portraitRef}
+              onMouseMove={handleMouseMove}
+              onMouseEnter={() => setIsHovered(true)}
+              onMouseLeave={handleMouseLeave}
+              style={{
+                perspective: 1000,
+                rotateX: isHovered ? rotateX : 0,
+                rotateY: isHovered ? rotateY : 0,
+                transformStyle: "preserve-3d",
+              }}
+              className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-none aspect-[4/4.3] rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/[0.09] hover:border-primary/40 overflow-hidden shadow-glass-sm transition-colors duration-300"
+            >
               <Image
                 src="/images/profile.png"
                 alt="Thanigaivel K — Software Developer"
                 fill
                 sizes="(max-width: 1024px) 360px, 420px"
-                className="object-cover object-top pt-3 px-3"
+                style={{ transform: "translateZ(20px)" }}
+                className="object-cover object-top pt-3 px-3 transition-transform duration-300"
                 priority
               />
-            </div>
+            </motion.div>
 
             <div className="grid grid-cols-2 gap-4">
               {STATS.map((stat, idx) => (
