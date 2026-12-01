@@ -314,6 +314,33 @@ export const PROJECTS: ProjectItem[] = [
     highlightText: "Django OTT Streaming with HLS & Razorpay",
   },
   {
+    id: "talentiq-resume-screening",
+    title: "TalentIQ – AI Resume Screening & Candidate Ranking",
+    badge: "AI & Recruitment SaaS",
+    category: "Full-Stack & NLP",
+    technologies: [
+      "Python",
+      "Django",
+      "Django REST Framework",
+      "PostgreSQL",
+      "Scikit-Learn",
+      "Three.js",
+      "Docker",
+      "Bootstrap 5"
+    ],
+    description:
+      "An enterprise-grade recruitment intelligence platform that automates multi-format resume parsing (PDF/DOCX), computes explainable candidate-job matching scores, and generates contextual interview questions.",
+    features: [
+      "Multi-format document parsing extracting structured text and layouts from PDF (PyMuPDF) and Word (python-docx) files",
+      "Explainable weighted matching engine (Skills, Experience, Projects, Education, Semantic Similarity) with audit trails",
+      "Provider abstraction layer supporting OpenAI API with deterministic Scikit-Learn (TF-IDF) offline fallbacks",
+      "Enterprise multi-tenancy with organization-isolated candidate pools, RBAC, and contextual interview question generation",
+    ],
+    githubUrl: "https://github.com/Thanigaivelk-official/TalentIQ",
+    liveUrl: "https://talentiq-8qps.onrender.com/",
+    highlightText: "Django AI Resume Screening & NLP Ranking",
+  },
+  {
     id: "employee-management-hr-automation",
     title: "Employee Management & HR Automation System",
     badge: "Enterprise Web App",
