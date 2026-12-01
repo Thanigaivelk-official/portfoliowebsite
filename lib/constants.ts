@@ -72,7 +72,7 @@ export const PERSONAL_INFO = {
     company: "Matrix Business Services India Pvt. Ltd., Chennai",
     period: "SEP 2024 – JAN 2026",
     role: "Executive – Academic Verification (Education Check)",
-    description: "Working in a leading background verification (BGV) company specializing in academic verification.",
+    description: "Worked on leading background verification (BGV) company specializing in academic verification.",
     responsibilities: [
       "Responsible for validating educational records, documents, and institutional authenticity.",
       "Ensuring accuracy, compliance, and timely completion of verification cases.",
