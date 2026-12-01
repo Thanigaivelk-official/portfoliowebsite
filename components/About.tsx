@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import { motion } from "framer-motion";
 import {
   GraduationCap,
@@ -98,15 +99,28 @@ export function About() {
             </div>
           </motion.div>
 
-          {/* Right Column: Statistics Cards Grid */}
+          {/* Right Column: Portrait & Statistics Cards Grid */}
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="lg:col-span-5 grid grid-cols-2 gap-4"
+            className="lg:col-span-5 flex flex-col gap-5"
           >
-            {STATS.map((stat, idx) => (
+            {/* Profile Portrait */}
+            <div className="relative mx-auto w-full max-w-[320px] sm:max-w-[360px] lg:max-w-none aspect-[4/4.3] rounded-2xl bg-gradient-to-b from-white/[0.06] to-white/[0.02] border border-white/[0.09] overflow-hidden shadow-glass-sm">
+              <Image
+                src="/images/profile.png"
+                alt="Thanigaivel K — Software Developer"
+                fill
+                sizes="(max-width: 1024px) 360px, 420px"
+                className="object-cover object-top pt-3 px-3"
+                priority
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              {STATS.map((stat, idx) => (
               <GlassCard
                 key={stat.label}
                 glow={idx % 2 === 0 ? "primary" : "accent"}
@@ -139,6 +153,7 @@ export function About() {
                 </div>
               </GlassCard>
             ))}
+            </div>
           </motion.div>
         </div>
       </div>
